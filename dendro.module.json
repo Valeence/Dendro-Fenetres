@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "windows",
+  "repository": "Valeence/Dendro-Fenetres",
+  "version": "1.0.0",
+  "engine": "win32",
+  "fr": {
+    "title": "Fenêtres",
+    "tag": "Placement et profils",
+    "body": "Place tes jeux et tes applications au pixel près. Retrouve tes profils automatiques et le mode 4:3 étiré."
+  },
+  "en": {
+    "title": "Windows",
+    "tag": "Placement and profiles",
+    "body": "Position games and apps precisely with automatic profiles and stretched 4:3."
+  },
+  "tray": [
+    "windows",
+    "restore"
+  ]
+}

@@ -1,0 +1,24 @@
+# Fenêtres · Dendro App
+
+Place tes jeux et tes applications au pixel près. Retrouve tes profils automatiques et le mode 4:3 étiré.
+
+## Ajouter l’onglet
+
+Dans une édition modulaire de **Dendro App** sous Windows, ouvre **Modules**, colle le lien ci-dessous et clique sur **Ajouter**. Valide la sélection et relance l’application si elle te le propose.
+
+```text
+https://github.com/Valeence/Dendro-Fenetres
+```
+
+Le dépôt est privé. Pour télécharger depuis GitHub, connecte [GitHub CLI](https://cli.github.com/) avec `gh auth login` sur ce PC avec un compte qui peut lire le dépôt. Dendro vérifie la signature du fichier `dendro-windows-win-x64.dmod` qui correspond exactement au lanceur installé. Les sources Git ne sont jamais exécutées lors de l’ajout.
+
+## Développer
+
+Le rendu Windows des profils et du placement se trouve dans `ui/`. L’entrée du module est `ui/entry.rs`. Les largeurs proposées sont définies dans `resources/widths.json`.
+
+Le manifeste [dendro.module.json](dendro.module.json) indique l’identité, la version et les libellés de cet onglet. Le code est versionné ici. La compilation des bibliothèques et du lanceur partage les types Rust du [socle](https://github.com/Valeence/Dendro-App/tree/modules-github), avec la même chaîne de compilation et les mêmes dépendances.
+
+1. Clone la branche `modules-github` du socle et exécute `npm ci` puis `npm run modules:sync` à sa racine.
+2. Dans `extensions/windows`, crée une branche de travail. Ce répertoire est un dépôt Git distinct.
+3. Depuis la racine du socle, exécute `npm run build:unsigned` sous Windows x64, puis essaie le module dans `artifacts/development/DendroApp.exe`.
+4. Pour une nouvelle édition, publie le commit de ce module et actualise son entrée dans `modules/sources.lock.json` du socle. Suis le [guide des modules](https://github.com/Valeence/Dendro-App/blob/modules-github/docs/Modules.md) pour les tests et la publication des paquets compatibles.
